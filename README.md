@@ -46,10 +46,12 @@ If you like or use this package, please share your love by starring this reposit
 - Post a message to a media
 - **NEW: Login with cookies 🎉**
 - **NEW: Fetch connected user timeline 🎉**
+- **NEW: Docker support with REST API 🎉**
 
 This version can retrieve **ANY** Instagram feed using **web scraping**.
 
 - [Installation](#installation)
+- [Docker & REST API](#docker--rest-api) - NEW!
 - [Usage](#usage)
 - [Medias paginate](#paginate)
 - [Stories](#stories)
@@ -62,6 +64,69 @@ This version can retrieve **ANY** Instagram feed using **web scraping**.
 ```
 composer require pgrimaud/instagram-user-feed
 ```
+
+# Docker & REST API
+
+This library now includes Docker support and a REST API interface for easy integration with any programming language!
+
+## 🚀 Quick Start
+
+Want to get started quickly? See the **[Quick Start Guide](QUICKSTART.md)** for a 5-minute setup!
+
+## Full Documentation
+
+📚 **[Docker Setup Guide](README-DOCKER.md)** - Complete Docker setup, configuration, and troubleshooting  
+📚 **[REST API Documentation](API-DOCUMENTATION.md)** - All available endpoints with examples
+
+## Quick Start with Docker
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Thirumurugan-12/instagram-user-feed.git
+cd instagram-user-feed
+
+# 2. Configure credentials
+cp .env.example .env
+# Edit .env and set your Instagram credentials
+
+# 3. Install dependencies (required before building)
+composer install --no-dev
+
+# 4. Build and run with Docker
+docker-compose up -d
+```
+
+The REST API will be available at `http://localhost:8080`
+
+### Example API Usage
+
+```bash
+# Get profile
+curl http://localhost:8080/api/profile/robertdowneyjr
+
+# Get user's medias
+curl http://localhost:8080/api/profile/robertdowneyjr/medias
+
+# Like a post
+curl -X POST http://localhost:8080/api/media/2307655221969878423/like
+```
+
+📚 **Full Documentation:**
+- **[Docker Setup Guide](README-DOCKER.md)** - Complete Docker setup, configuration, and troubleshooting
+- **[REST API Documentation](API-DOCUMENTATION.md)** - All available endpoints with examples
+
+## Python Example
+
+```python
+import requests
+
+# Get profile
+response = requests.get('http://localhost:8080/api/profile/robertdowneyjr')
+profile = response.json()
+print(f"Followers: {profile['data']['followers']}")
+```
+
+See [examples/api-client-python.py](examples/api-client-python.py) for more examples.
 
 # Changelog
 

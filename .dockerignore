@@ -1,0 +1,55 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+.github
+
+# Dependencies - keep vendor/ since we pre-build it
+node_modules/
+
+# Cache and temporary files
+cache/*
+!cache/.gitkeep
+build/
+*.cache
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+!README.md
+
+# Test files
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Examples credentials
+examples/credentials.php
+
+# Build artifacts
+clover.xml
+composer.lock
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Assets
+assets/*
+!assets/.gitkeep
+
+# Logs
+*.log

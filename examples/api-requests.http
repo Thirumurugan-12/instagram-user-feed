@@ -1,0 +1,103 @@
+### Instagram User Feed REST API - Example Requests
+### You can use these with REST clients like VS Code REST Client extension, IntelliJ HTTP Client, or Postman
+
+@baseUrl = http://localhost:8080
+@username = robertdowneyjr
+@userId = 1518284433
+@mediaId = 2307655221969878423
+
+### Health Check
+GET {{baseUrl}}/
+
+###
+
+### Login
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "username": "your_username",
+  "password": "your_password"
+}
+
+###
+
+### Get User Profile
+GET {{baseUrl}}/api/profile/{{username}}
+
+###
+
+### Get User Medias (First Page)
+GET {{baseUrl}}/api/profile/{{username}}/medias
+
+###
+
+### Get User Medias (With Pagination)
+GET {{baseUrl}}/api/profile/{{username}}/medias?cursor=CURSOR_VALUE_HERE
+
+###
+
+### Get User Stories
+GET {{baseUrl}}/api/profile/{{userId}}/stories
+
+###
+
+### Get User Highlights
+GET {{baseUrl}}/api/profile/{{userId}}/highlights
+
+###
+
+### Get Media Details
+GET {{baseUrl}}/api/media/{{mediaId}}
+
+###
+
+### Like Media
+POST {{baseUrl}}/api/media/{{mediaId}}/like
+
+###
+
+### Unlike Media
+POST {{baseUrl}}/api/media/{{mediaId}}/unlike
+
+###
+
+### Comment on Media
+POST {{baseUrl}}/api/media/{{mediaId}}/comment
+Content-Type: application/json
+
+{
+  "message": "Great post! 🔥"
+}
+
+###
+
+### Follow User
+POST {{baseUrl}}/api/user/{{userId}}/follow
+
+###
+
+### Unfollow User
+POST {{baseUrl}}/api/user/{{userId}}/unfollow
+
+###
+
+### Get User Followers (First Page)
+GET {{baseUrl}}/api/user/{{userId}}/followers
+
+###
+
+### Get User Followers (With Pagination)
+GET {{baseUrl}}/api/user/{{userId}}/followers?cursor=CURSOR_VALUE_HERE
+
+###
+
+### Get User Following (First Page)
+GET {{baseUrl}}/api/user/{{userId}}/following
+
+###
+
+### Get User Following (With Pagination)
+GET {{baseUrl}}/api/user/{{userId}}/following?cursor=CURSOR_VALUE_HERE
+
+###

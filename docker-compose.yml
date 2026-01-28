@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  instagram-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: instagram-feed-api
+    ports:
+      - "${API_PORT:-8080}:80"
+    environment:
+      - INSTAGRAM_USERNAME=${INSTAGRAM_USERNAME}
+      - INSTAGRAM_PASSWORD=${INSTAGRAM_PASSWORD}
+      - CACHE_DIR=${CACHE_DIR:-/var/www/html/cache}
+    volumes:
+      - ./cache:/var/www/html/cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    networks:
+      - instagram-network
+
+networks:
+  instagram-network:
+    driver: bridge
