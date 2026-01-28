@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y \
     unzip \
     libzip-dev \
     libcurl4-openssl-dev \
+    ca-certificates \
     && docker-php-ext-install \
     zip \
     curl \
@@ -19,14 +20,11 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Set working directory
 WORKDIR /var/www/html
 
-# Copy composer files
-COPY composer.json composer.lock* ./
-
-# Install PHP dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction
-
 # Copy application files
 COPY . .
+
+# Vendor directory should be created before building Docker image
+# Run 'composer install' on the host before building if vendor/ doesn't exist
 
 # Create and set permissions for cache directory
 RUN mkdir -p /var/www/html/cache && \

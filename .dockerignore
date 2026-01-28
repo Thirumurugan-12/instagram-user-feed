@@ -4,8 +4,7 @@
 .gitattributes
 .github
 
-# Dependencies
-vendor/
+# Dependencies - keep vendor/ since we pre-build it
 node_modules/
 
 # Cache and temporary files
