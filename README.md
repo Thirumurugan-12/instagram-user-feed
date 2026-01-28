@@ -69,6 +69,15 @@ composer require pgrimaud/instagram-user-feed
 
 This library now includes Docker support and a REST API interface for easy integration with any programming language!
 
+## 🚀 Quick Start
+
+Want to get started quickly? See the **[Quick Start Guide](QUICKSTART.md)** for a 5-minute setup!
+
+## Full Documentation
+
+📚 **[Docker Setup Guide](README-DOCKER.md)** - Complete Docker setup, configuration, and troubleshooting  
+📚 **[REST API Documentation](API-DOCUMENTATION.md)** - All available endpoints with examples
+
 ## Quick Start with Docker
 
 ```bash
