@@ -10,6 +10,8 @@ ini_set('display_errors', '0');
 header('Content-Type: application/json');
 
 // CORS headers
+// Note: In production, replace '*' with your specific domain(s) for better security
+// Example: header('Access-Control-Allow-Origin: https://yourdomain.com');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
@@ -81,7 +83,12 @@ function getApi(): Api
     $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
     if (empty($username) && !empty($authHeader) && strpos($authHeader, 'Basic ') === 0) {
         $credentials = base64_decode(substr($authHeader, 6));
-        list($username, $password) = explode(':', $credentials, 2);
+        // Validate that credentials contain a colon separator
+        if (strpos($credentials, ':') !== false) {
+            list($username, $password) = explode(':', $credentials, 2);
+        } else {
+            sendError(401, 'Invalid Authorization header', 'Credentials must be in "username:password" format');
+        }
     }
     
     if (empty($username) || empty($password)) {
